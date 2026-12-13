@@ -64,6 +64,14 @@ public class BlogChangeEntryHandler extends UserRequestHandler {
 
         String fileNamePrefixFromDate = getFileNamePrefixFromDate();
 
+        if (fileNamePrefixFromDate.startsWith("--")) {
+            // this happens occasionally, don't know why
+            // to find the reason some detailed logging here
+            LogManager.getLogger(getClass()).error("date values are empty when saving changed log entry " + fileName);
+            LogManager.getLogger(getClass()).warn(" dateYear=" + req.getParameter("dateYear") + " dateMonth=" + req.getParameter("dateMonth") + " dateDay=" + req.getParameter("dateDay"));
+            fileNamePrefixFromDate = fileName.substring(0, 10);
+        }
+
         if (!fileNamePrefixFromDate.equals(fileName.substring(0, 10))) {
             LogManager.getLogger(getClass()).debug("date has changed");
 

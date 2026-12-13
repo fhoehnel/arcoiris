@@ -319,7 +319,7 @@ public class BlogMetaInfManager extends Thread {
     private void limitCacheSize() {
         if (metaInfCache.size() > MAX_CACHE_SIZE) {
             String randomKey = metaInfCache.keySet().iterator().next();
-            LOG.debug("max cache size exceeded - removing random entry " + randomKey);
+            // LOG.debug("max cache size exceeded - removing random entry " + randomKey);
             if (cacheDirty.get(randomKey) != null) {
                 saveMetaInfToFile(randomKey);
             }
